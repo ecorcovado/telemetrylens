@@ -15,3 +15,5 @@ TelemetryLens processes complex system logs, translating raw data into structure
 
 * **Backend:** Rust, Tauri v2 (IPC Bridge, Native Dialog APIs)
 * **Frontend:** TypeScript, React, React Flow, Dagre Layout Engine, Tailwind CSS
+
+.
