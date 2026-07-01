@@ -16,4 +16,18 @@ TelemetryLens processes complex system logs, translating raw data into structure
 * **Backend:** Rust, Tauri v2 (IPC Bridge, Native Dialog APIs)
 * **Frontend:** TypeScript, React, React Flow, Dagre Layout Engine, Tailwind CSS
 
-.
+---
+
+## Quick Start Guide
+
+### 1. Prerequisites
+To run the development environment, you need the following installed on your machine:
+* [Node.js](https://nodejs.org/) (v18+)
+* [Rust & Cargo](https://www.rust-lang.org/tools/install)
+
+### 2. Setup & Installation
+Clone the repository and install the frontend dependencies:
+```bash
+git clone [https://github.com/ecorcovado/telemetrylens.git](https://github.com/ecorcovado/telemetrylens.git)
+cd telemetrylens
+npm install
