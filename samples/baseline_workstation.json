@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "process": "explorer.exe",
+      "allowed_destinations": []
+    },
+    {
+      "process": "svchost.exe",
+      "allowed_destinations": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    {
+      "process": "conhost.exe",
+      "allowed_destinations": []
+    },
+    {
+      "process": "mmc.exe",
+      "allowed_destinations": []
+    },
+    {
+      "process": "msedge.exe",
+      "allowed_destinations": [
+        "13.107.42.14",
+        "204.79.197.200"
+      ]
+    }
+  ]
+}

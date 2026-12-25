@@ -1,16 +1,17 @@
+[workspace]
+members = [".", "crates/telemetrylens-core"]
+resolver = "2"
+
 [package]
 name = "telemetrylens"
-version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
+version = "0.2.0"
+description = "Offline cross-platform Windows Event Log (.evtx) visual execution-graph and baseline anomaly workbench."
+authors = ["Edgard Corcovado"]
+license = "MIT"
+repository = "https://github.com/ecorcovado/telemetrylens"
 edition = "2021"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
 [lib]
-# The `_lib` suffix may seem redundant but it is necessary
-# to make the lib name unique and wouldn't conflict with the bin name.
-# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 name = "telemetrylens_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
@@ -18,15 +19,9 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+telemetrylens-core = { path = "crates/telemetrylens-core" }
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-evtx = "0.8.1"
-quick-xml = "0.31.0"
-chrono = "0.4.38"
-
-[patch.crates-io]
-cookie = { path = "cookie-rs" }
-

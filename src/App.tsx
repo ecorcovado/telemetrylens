@@ -182,6 +182,8 @@ function App() {
   const [currentTimeIndex, setCurrentTimeIndex] = useState<number>(0);
   const [deviationMode, setDeviationMode] = useState(false);
   const [selectedNode, setSelectedNode] = useState<any>(null);
+  const [activeRuleCount, setActiveRuleCount] = useState<number>(6);
+  const [baselineRuleCount, setBaselineRuleCount] = useState<number | null>(null);
 
   const onNodesChange = useCallback(
     (changes: NodeChange[]) => setNodes((nds) => applyNodeChanges(changes, nds)),
@@ -335,10 +337,27 @@ function App() {
       if (!file) return;
       const path = typeof file === 'string' ? file : (file as any).path;
       if (!path) return;
-      await invoke("load_baseline", { path });
-      alert("Baseline loaded successfully!");
+      const count: number = await invoke("load_baseline", { path });
+      setBaselineRuleCount(count);
     } catch (error) {
       console.error("Failed to load baseline:", error);
+      alert("Error: " + error);
+    }
+  };
+
+  const handleLoadRules = async () => {
+    try {
+      const file = await open({
+        multiple: false,
+        filters: [{ name: "JSON Detection Rules", extensions: ["json"] }],
+      });
+      if (!file) return;
+      const path = typeof file === 'string' ? file : (file as any).path;
+      if (!path) return;
+      const count: number = await invoke("load_rules", { path });
+      setActiveRuleCount(count);
+    } catch (error) {
+      console.error("Failed to load rules:", error);
       alert("Error: " + error);
     }
   };
@@ -346,8 +365,24 @@ function App() {
   return (
     <div className="w-screen h-screen flex flex-col bg-neutral-900 text-neutral-100 font-sans">
       <div className="h-14 border-b border-neutral-800 flex items-center px-6 justify-between bg-neutral-950/80 backdrop-blur-md z-10">
-        <h1 className="text-xl font-bold tracking-wide text-neutral-100">TelemetryLens</h1>
         <div className="flex items-center gap-3">
+          <h1 className="text-xl font-bold tracking-wide text-neutral-100">TelemetryLens</h1>
+          <span className="text-xs px-2.5 py-0.5 rounded-full bg-red-950/70 border border-red-800/60 text-red-300 font-medium">
+            {activeRuleCount} Rules Active
+          </span>
+          {baselineRuleCount !== null && (
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-950/70 border border-amber-700/60 text-amber-300 font-medium">
+              Baseline ({baselineRuleCount})
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={handleLoadRules}
+            className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg text-sm font-medium transition-all shadow-sm cursor-pointer text-red-400"
+          >
+            Load Rules
+          </button>
           <button 
             onClick={handleLoadBaseline}
             className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg text-sm font-medium transition-all shadow-sm cursor-pointer text-amber-500"
@@ -356,7 +391,7 @@ function App() {
           </button>
           <button 
             onClick={handleImport}
-            className="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg text-sm font-medium transition-all shadow-sm cursor-pointer"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-500 border border-blue-500 rounded-lg text-sm font-semibold transition-all shadow-sm cursor-pointer text-white"
           >
             Import EVTX
           </button>

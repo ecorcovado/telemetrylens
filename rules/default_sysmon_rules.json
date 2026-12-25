@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "TL-001",
+      "title": "Productivity or Office Application Spawning Shell",
+      "mitre_attack": "T1566.001 / T1059",
+      "event_id": 1,
+      "severity_score": 45,
+      "parent_image_any": [
+        "winword.exe",
+        "excel.exe",
+        "powerpnt.exe",
+        "outlook.exe",
+        "mspub.exe",
+        "msaccess.exe",
+        "acrord32.exe",
+        "acrobat.exe"
+      ],
+      "image_any": [
+        "powershell.exe",
+        "pwsh.exe",
+        "cmd.exe",
+        "wscript.exe",
+        "cscript.exe",
+        "mshta.exe",
+        "rundll32.exe",
+        "regsvr32.exe"
+      ],
+      "description": "Detects macro or exploit execution where an Office or PDF reader spawns a command interpreter or script host."
+    },
+    {
+      "id": "TL-002",
+      "title": "Suspicious Encoded or Hidden PowerShell Execution",
+      "mitre_attack": "T1059.001",
+      "event_id": 1,
+      "severity_score": 35,
+      "image_any": [
+        "powershell.exe",
+        "pwsh.exe"
+      ],
+      "command_line_contains_any": [
+        "-enc ",
+        "-encodedcommand",
+        "-w hidden",
+        "-windowstyle hidden",
+        "frombase64string",
+        "downloadstring",
+        "invoke-webrequest",
+        "iex(",
+        "iex "
+      ],
+      "description": "Detects obfuscated, hidden-window, or cradle-download PowerShell command lines."
+    },
+    {
+      "id": "TL-003",
+      "title": "LOLBin Ingress Tool Transfer or Proxy Execution",
+      "mitre_attack": "T1105 / T1218",
+      "event_id": 1,
+      "severity_score": 35,
+      "image_any": [
+        "certutil.exe",
+        "bitsadmin.exe",
+        "mshta.exe",
+        "regsvr32.exe",
+        "rundll32.exe",
+        "curl.exe"
+      ],
+      "command_line_contains_any": [
+        "-urlcache",
+        "-decode",
+        "/transfer",
+        "http://",
+        "https://",
+        "javascript:",
+        "scrobj.dll"
+      ],
+      "description": "Detects built-in Windows utilities abused to download remote payloads or proxy script execution."
+    },
+    {
+      "id": "TL-004",
+      "title": "Credential Dumping Utility or Registry Hive Save",
+      "mitre_attack": "T1003",
+      "event_id": 1,
+      "severity_score": 50,
+      "image_any": [
+        "procdump.exe",
+        "procdump64.exe",
+        "rundll32.exe",
+        "reg.exe",
+        "ntdsutil.exe",
+        "mimikatz.exe"
+      ],
+      "command_line_contains_any": [
+        "lsass",
+        "comsvcs.dll",
+        "minidump",
+        "save hklm\\sam",
+        "save hklm\\system",
+        "save hklm\\security",
+        "sekurlsa"
+      ],
+      "description": "Detects LSASS memory dumping or offline SAM/SYSTEM registry hive extraction."
+    },
+    {
+      "id": "TL-005",
+      "title": "Registry Run-Key Startup Persistence",
+      "mitre_attack": "T1547.001",
+      "event_id": 13,
+      "severity_score": 30,
+      "target_object_contains_any": [
+        "\\currentversion\\run\\",
+        "\\currentversion\\runonce\\",
+        "\\policies\\explorer\\run\\"
+      ],
+      "description": "Detects modification of Windows Registry Run/RunOnce autostart persistence keys."
+    },
+    {
+      "id": "TL-006",
+      "title": "Suspicious C2 or Industrial OT/ICS Protocol Port Connection",
+      "mitre_attack": "T1071 / T0885",
+      "event_id": 3,
+      "severity_score": 30,
+      "destination_port_any": [
+        "4444",
+        "1337",
+        "5555",
+        "502",
+        "20000",
+        "44818",
+        "4840",
+        "102"
+      ],
+      "description": "Flags outbound network connections to common reverse-shell ports or industrial control ports (Modbus 502, DNP3 20000, EtherNet/IP 44818, OPC-UA 4840, S7comm 102)."
+    }
+  ]
+}
